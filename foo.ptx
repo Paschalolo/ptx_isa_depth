@@ -1,0 +1,17 @@
+∕∕ pass array of up to eight floating-point values in buffer
+.func foo ( .param .b32 N, .param .b32 buffer[32] )
+{
+.reg .u32 %n, %r;
+.reg .f32 %f;
+.reg .pred %p;
+ld.param.u32 %n, [N];
+mov.u32 %r, buffer; ∕∕ forces buffer to .local state space
+Loop:
+setp.eq.u32 %p, %n, 0;
+@%p bra Done;
+ld.local.f32 %f, [%r];
+...
+add.u32 %r, %r, 4;
+sub.u32 %n, %n, 1;
+bra Loop;
+}
